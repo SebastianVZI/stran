@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORION 3.0 – Igra</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #080e1a; color: #e5f4fc; font: 16px Arial, sans-serif; }
+    body { display: grid; place-items: center; }
+    canvas { display: block; width: 100% !important; height: auto !important; max-height: 100vh; object-fit: contain; outline: none; }
+    #nalaganje { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; background: #080e1a; pointer-events: none; }
+    #nalaganje[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="1100" height="760" tabindex="0" aria-label="Igra ORION; s tipko Enter začneš igro."></canvas>
+  <div id="nalaganje" role="status">Nalaganje WebAssembly …</div>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const status = document.getElementById('nalaganje');
+    function sporoci(type) {
+      if (window.parent !== window) window.parent.postMessage({type}, location.origin);
+    }
+    function napaka() {
+      status.hidden = false;
+      status.textContent = 'Igre ni bilo mogoče naložiti. Poskusi znova.';
+      sporoci('orion-error');
+    }
+    var Module = {
+      canvas: canvas,
+      print: (text) => console.log(text),
+      printErr: (text) => console.warn(text),
+      setStatus: (text) => { if (text) status.textContent = text; },
+      onRuntimeInitialized: () => {
+        requestAnimationFrame(() => {
+          status.hidden = true;
+          sporoci('orion-ready');
+        });
+      },
+      onAbort: napaka
+    };
+    canvas.addEventListener('pointerdown', () => canvas.focus());
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+    canvas.addEventListener('webglcontextlost', napaka);
+    window.addEventListener('message', event => {
+      if (event.origin === location.origin && event.source === window.parent && event.data?.type === 'orion-focus') {
+        window.focus();
+        canvas.focus();
+      }
+    });
+    // Tipke še vedno prejme GLFW; preprečimo le privzeto pomikanje strani.
+    window.addEventListener('keydown', event => {
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code)) event.preventDefault();
+    });
+  </script>
+  <script src="orion.js" onerror="napaka()"></script>
+</body>
+</html>

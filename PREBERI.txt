@@ -1,0 +1,67 @@
+ORION – Vrnitev na Zemljo
+Posodobljen spletni projekt in igra ORION 3.0
+
+ZAGON
+1. Razširi ZIP datoteko (ne odpiraj index.html neposredno iz arhiva).
+2. V mapi projekta zaženi zagon.py s Python 3:
+   Windows: py zagon.py
+   Linux/macOS: python3 zagon.py
+   Deluje tudi dvojni klik na zagon.py, če ima sistem ustrezno povezavo
+   datotek Python.
+3. Brskalnik se odpre samodejno na http://127.0.0.1:8000/.
+   Če se ne odpre, vnesi spletni naslov ročno.
+4. Odpri razdelek Igra, klikni Začni, klikni igralno površino
+   in pritisni Enter. Tako omogočiš tudi predvajanje zvoka.
+5. Strežnik ustavi s Ctrl+C ali z zaprtjem terminala.
+Če so vrata 8000 zasedena: python zagon.py --port 8001
+
+INTERNET
+Spletna stran, pisava Orbitron, sliki in igra so v tem arhivu.
+Za običajni zagon ni treba nameščati Emscriptena, raylib ali drugih knjižnic
+in ni potrebna internetna povezava. Potrebuješ Python 3 ter sodoben
+brskalnik s podporo WebAssembly, WebGL in Web Audio.
+
+DATOTEKE
+index.html             Glavna spletna stran in celotna zgodba
+style.css              Grafična podoba in odzivna postavitev
+igra.js                Nalaganje igre po kliku gumba Začni
+zagon.py               Lokalni spletni strežnik in odpiranje brskalnika
+assets/                Obe izvirni sliki in lokalna pisava Orbitron
+igra/index.html        Spletna lupina igre
+igra/orion.js          Emscriptenova JavaScript povezovalna koda
+igra/orion.wasm        Prevedena izvirna igra C++
+igra/orion.data        Paket vseh štirih izvirnih zvočnih datotek
+izvorna-koda/          Izvirni main.cpp, zvoki in prilagojena CMake gradnja
+prevedi_web.sh         Alternativna ponovljiva gradnja z Emscripten
+
+IGRA
+Izvorni main.cpp je ohranjen bajt za bajtom.
+Uporabljena sta Emscripten 4.0.10 in raylib 5.5.
+Izvožene metode: HEAPF32, FS, ccall, cwrap.
+Datoteke WAV so vključene z --preload-file assets@/assets.
+Igra potrebuje tipkovnico in miško; mobilna spletna stran je odzivna,
+vendar igra ni bila spremenjena za upravljanje z dotikom.
+
+PREVAJANJE (le če želiš spremeniti izvorno kodo)
+Sledi navodilom v izvorna-koda/README.md. Vključena je prilagojena CMake gradnja,
+pa tudi ukazna skripta prevedi_web.sh za aktivirani Emscripten SDK in
+lokalno izvorno kodo raylib 5.5. Vnaprej prevedene datoteke so že v igri.
+
+PREIZKUSI
+- Uspešna dejanska gradnja Emscripten/raylib. WebAssembly modul je veljaven.
+- Lokalni strežnik servira .wasm s tipom application/wasm.
+- Navigacija vseh štirih povezav: uspešno.
+- Obe izvirni sliki in Orbitron: uspešno naloženi.
+- Odziven prikaz v Chromiumu: preizkušen pri 1440 in 390 px.
+- Igra: uspešno naložen meni in prva stopnja; interakcija s postajo,
+  premikanje, merjenje in streljanje, premor ter nadaljevanje so bili preizkušeni.
+- Zvok: vsi 4 WAV-i so uspešno naloženi; HEAPF32 je prisoten,
+  Web Audio deluje in pri streljanju je izmerjen nenulti signal.
+  Dejanski zvok iz fizičnih zvočnikov ni bil poslušan.
+- Brez JavaScript izjem med opravljenimi brskalniškimi preizkusi.
+- Nisem odigral vseh desetih planetov, sprožil vseh zvočnih učinkov
+  ali preveril igre na fizičnem telefonu in v drugih brskalnikih.
+
+LICENCE
+Orbitron: assets/pisave/OFL.txt.
+raylib in Emscripten: licenčni datoteki v izvorna-koda/.

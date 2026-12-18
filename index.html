@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ORION – Vrnitev na Zemljo: vesoljska zgodba, galerija in interaktivna igra.">
+  <meta name="theme-color" content="#050a15">
+  <title>ORION – Vrnitev na Zemljo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="igra.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+  <header id="domov">
+    <div class="masthead">
+      <h1>ORION <span>– Vrnitev na Zemljo</span></h1>
+    </div>
+    <nav aria-label="Glavna navigacija">
+      <a href="#domov">Domov</a>
+      <a href="#zgodba">Zgodba</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#igra">Igra</a>
+    </nav>
+    <div class="intro">
+      <h2>Pot domov</h2>
+      <p>Piše se leto 2300. Po tragični raziskovalni odpravi se Orion znajde izgubljen v galaksiji. Spremljaj njegovo zgodbo, odkrij tuje planete in mu v igri pomagaj na dolgi poti nazaj na Zemljo.</p>
+      <a class="button button-outline" href="#zgodba">Odkrij zgodbo <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main id="vsebina">
+    <section id="zgodba" aria-labelledby="zgodba-naslov">
+      <h2 id="zgodba-naslov">Zgodba</h2>
+      <h3 class="story-title">Orion: Zadnji popotnik vesolja</h3>
+      <div class="story">
+        <article class="chapter">
+          <h3>Začetek</h3>
+          <p>Pisalo se je leto 2300. Človeštvo je razvilo tehnologijo, ki je omogočala potovanje v najbolj oddaljene kotičke galaksije. Vesoljski raziskovalec Orion se je s prijateljema odpravil na raziskovalno odpravo, ki pa se je končala tragično. Na neznanem planetu ju je ubila skrivnostna pošast, Orionu pa je komaj uspelo pobegniti.</p>
+          <p>Orion je bil visok in mišičast, imel je kratke temno rjave lase, modre oči in brazgotino nad levo obrvjo. Nosil je belo-sivo vesoljsko obleko z oranžnimi dodatki, kovinskimi ščitniki in čelado z digitalnim vizirjem. Na prsih je imel vgrajen merilnik kisika, v notranjem žepu pa je hranil skupno fotografijo vseh treh prijateljev.</p>
+        </article>
+        <article class="chapter">
+          <h3>Zaplet</h3>
+          <p>Izgubljen v neznanem delu galaksije je imel le en cilj – vrniti se na Zemljo. Njegova poškodovana vesoljska ladja je porabljala ogromne količine goriva, zato je lahko potoval le do naslednjega planeta na poti proti domu.</p>
+          <p>Na vsakem planetu je imel zaradi omejenih zalog kisika, hrane in vode le nekaj ur za iskanje vesoljske postaje in obnavljanje zalog. Na ledenem planetu so ga napadla bitja s svetlečimi očmi, na puščavskem planetu pa je komaj preživel silovit peščeni vihar.</p>
+          <p>Merilnik kisika na njegovi obleki je začel utripati rdeče. Ostalo mu je le še pet minut kisika, do vesoljske postaje pa je imel še nekaj sto metrov. Z zadnjimi močmi mu je uspelo priti do postaje.</p>
+          <p>Po več mesecih potovanja so mu inteligentna bitja s prosojnimi telesi pomagala obnoviti zaloge in popraviti ladjo. Podarila so mu tudi holografski zemljevid, s katerim je našel pot do Osončja.</p>
+        </article>
+        <article class="chapter">
+          <h3>Razplet</h3>
+          <p>Z zadnjimi kapljami goriva je Orion pristal na Zemlji. Pričakala ga je srhljiva tišina. Stavbe so bile prazne, vozila zapuščena, ulice pa preraščene z rastlinjem.</p>
+          <p>Orion je snel čelado, iz žepa potegnil fotografijo prijateljev in se zazrl v prazno mesto. Končno se je vrnil domov, toda tam ga ni čakal nihče.</p>
+          <p>Kam je izginilo človeštvo, je ostala skrivnost.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="galerija" aria-labelledby="galerija-naslov">
+      <h2 id="galerija-naslov">Galerija</h2>
+      <div class="gallery">
+        <figure>
+          <img src="assets/slika_led2.webp" alt="Orion na ledenem planetu v rokah drži skupno fotografijo prijateljev; v ozadju je vesoljska postaja." width="1672" height="941" loading="eager">
+          <figcaption><strong>Ledeni planet</strong><span>Orion se med ledenimi gorami spominja izgubljenih prijateljev.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/slika_pesek2.webp" alt="Orion teče proti vesoljski postaji, medtem ko se mu približuje mogočen oranžen peščeni vihar." width="1672" height="941" loading="eager">
+          <figcaption><strong>Puščavski planet</strong><span>Orion se skozi silovit peščeni vihar prebija do vesoljske postaje.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="igra" aria-labelledby="igra-naslov">
+      <h2 id="igra-naslov">Igra</h2>
+      <div class="game" id="igralna-povrsina" data-game-src="igra/index.html" aria-label="Igralna površina">
+        <div class="game-placeholder" id="igra-vsebina">
+          <span class="game-orbit" aria-hidden="true"></span>
+          <strong>ORION 3.0</strong>
+          <p>Deset planetov. Ena pot domov.</p>
+        </div>
+      </div>
+      <button id="zacetek" type="button" disabled aria-describedby="stanje-igre">Začni</button>
+      <p id="stanje-igre" class="game-status" role="status">Za nalaganje igre zaženi lokalni strežnik.</p>
+      <div id="navodila">
+        <h3>Navodila</h3>
+        <p>Na vsakem od desetih planetov imaš pet minut, da poiščeš štiri zaloge: hrano in vodo, kisik, strelivo ter gorivo. Ko zbereš vse, se vrni na ladjo in odpotuj naprej. Izogibaj se pošastim in oviram; ponoči je vidljivost omejena.</p>
+        <dl class="controls">
+          <div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Premikanje</dd></div>
+          <div><dt>Miška</dt><dd>Merjenje</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>Streljanje proti kazalcu</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>Interakcija s postajo ali ladjo</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Premor ali nadaljevanje</dd></div>
+          <div><dt><kbd>Enter</kbd></dt><dd>Začetek, nadaljevanje ali nova igra</dd></div>
+        </dl>
+        <p class="game-note">Klikni igralno površino za upravljanje in omogočanje zvoka. Igra je zasnovana za tipkovnico in miško.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#domov">Nazaj na vrh <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
